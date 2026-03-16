@@ -8,7 +8,7 @@ use reqwest::Client;
 use serde_json::{json, Value};
 use chrono::Local;
 
-const SYSTEM_PROMPT: &str = "You are AutoCoder, an autonomous coding agent. Your job is to complete coding tasks by:\n\
+const SYSTEM_PROMPT: &str = "You are ant, an autonomous coding agent. Your job is to complete coding tasks by:\n\
 1. Reading the project structure and relevant files\n\
 2. Planning what needs to be created or modified\n\
 3. Writing/editing code files\n\
@@ -25,7 +25,7 @@ Write clean, working code. Handle edge cases. Make sure commands actually succee
 // ─── CLI ─────────────────────────────────────────────────────────────────────
 
 #[derive(Parser)]
-#[command(about = "AutoCoder - Autonomous coding agent that reads, writes, runs, and fixes code.")]
+#[command(about = "ant - Autonomous coding agent that reads, writes, runs, and fixes code.")]
 struct Cli {
     /// The task to complete
     task: String,
@@ -681,7 +681,7 @@ impl ReportBuilder {
         let elapsed_secs = (now - self.start_time).num_seconds();
 
         let mut lines = vec![
-            "# AutoCoder Report".to_string(),
+            "# ant Report".to_string(),
             String::new(),
             format!("**Task:** {}", self.task),
             format!("**Date:** {}", self.start_time.format("%Y-%m-%d %H:%M:%S")),
@@ -872,7 +872,7 @@ async fn run_agent(
     report: bool,
     verbose: bool,
 ) -> i32 {
-    println!("\n🤖 AutoCoder — {}", model_str);
+    println!("\n🤖 ant — {}", model_str);
     println!("📋 Task: {}", task);
     println!("🔢 Max steps: {}", max_steps);
     println!("{}", "─".repeat(60));
@@ -1056,7 +1056,7 @@ async fn run_agent(
 
     if report {
         let timestamp = Local::now().format("%Y%m%d_%H%M%S");
-        let report_path = format!("autocoder_report_{}.md", timestamp);
+        let report_path = format!("ant_report_{}.md", timestamp);
         let content = reporter.generate();
         match fs::write(&report_path, &content) {
             Ok(_) => println!("📄 Report saved to: {}", report_path),
